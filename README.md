@@ -1,22 +1,18 @@
-# SaltilloPublic - STAP TCF Ventilation Portal (encrypted)
+# SaltilloPublic - STAP ventilation pages (encrypted)
 
-Single-page password-gated client portal for the STAP TCF ventilation study (Stellantis Saltillo,
-RU-26U548.00 / TEG02827): findings deck, zone sheets, field photos, the two interactive models
-(air model, flow sim) and the client-facing documents - one file, AES-256 encrypted client-side
-(StatiCrypt). The hosted file is unreadable without the access key - safe on public hosting.
-
-Pages in this repo (each one encrypted file, all with the same access key):
+Password-protected pages for the ventilation work at Stellantis Saltillo (STAP), by the Tandem Eng team. Each page is one
+encrypted file (AES-256, decrypted in the browser); without the access key a hosted file cannot be read, so it is safe on
+public hosting.
 
 | Page | Path | What it holds |
 |---|---|---|
-| TCF portal | `/` | findings deck, zone sheets, field photos, air model, flow sim, client documents |
+| TCF portal | `/` | findings deck, zone sheets, field photos, air model, flow simulation, client documents |
 | Stamping portal | `/stamping/` | new stamping area deck, zone sheets, base model, photo map, basis calculator |
-| Live (added 2026-12-03) | `/live/` | two tabs: **Agent tracker** (a snapshot of the job's Claude agents and timeline, refreshed at milestones) and **Press 3 air turnover (CFD)** (3D screening CFD, 3 Dec 2026, isothermal, 1 m cells - not the contractor's design CFD) |
+| Live | `/live/` | four tabs: **Press 3 air turnover (CFD)** - screening CFD (isothermal, about 1 m cells) of the Press 3 hall, for information - not the contractor's design-stage CFD; **Option 1 - PA-1 (base)** and **Option 2 - Alt. No. 1** - the two layouts as drawn in the bid documents; **Bid package - Stamping** - the Press 3 hall ventilation bid documents, single-sheet PDFs and a 3D model (the files are stored encrypted in `live/bid/`) |
 
-Source and build: `client-portal/build_portal.py` in the private working repo
-(Tandem-Engineering-Group/Saltillo-). Run `./rebuild.sh` there, then copy `dist/index.html` here,
-commit and push; GitHub Pages redeploys in about a minute.
+All pages use the same access key. The access key is not stored in this repo; the Tandem Eng team issues it.
 
-To close the portal: delete this repo / the Pages site.
-Access key held by R. Letts (not stored in this repo; first issued 2026-09-10).
-UNSEALED WORKING MATERIAL - NOT FOR CONSTRUCTION.
+To close the pages: delete this repo / the Pages site.
+
+Concept only - not sealed - for bid, not for construction. The contractor's engineers licensed in Mexico validate, complete
+and seal the design.
